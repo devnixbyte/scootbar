@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scootbar settings</title>
+  <link rel="icon" href="../assets/icons/icon-32.png">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="../assets/icons/icon-48.png" width="40" height="40" alt="">
+    <h1>Scootbar</h1>
+    <nav><a href="#look">Look</a><a href="#import">Import</a><a href="#studio">Theme studio</a><a href="#themes">Show or hide</a></nav>
+  </header>
+  <main>
+    <section class="stage" aria-label="Preview of your current settings">
+      <canvas id="preview"></canvas>
+    </section>
+
+    <section id="look">
+      <form id="form">
+        <fieldset>
+          <legend>Character</legend>
+          <div class="presets" role="group" aria-label="Size presets">
+            <b>Quick size</b>
+            <button type="button" class="button" data-size="0.7">Small</button>
+            <button type="button" class="button" data-size="1">Medium</button>
+            <button type="button" class="button" data-size="1.5">Large</button>
+          </div>
+          <label><b>Size</b> <span><input type="range" name="size" min="0.6" max="2" step="0.1"><output></output></span></label>
+          <label><b>Animation speed</b> <span><input type="range" name="speed" min="0.25" max="2" step="0.05"><output></output></span></label>
+          <label><b>Position</b> <select class="field" name="position"><option value="theme">Automatic</option><option value="center">On the bar</option><option value="above">Above the bar</option></select></label>
+          <label><b>Sharp pixels<small>Crisper pixel art</small></b> <input type="checkbox" class="switch" name="pixelPerfect"></label>
+          <label><b>Keep moving while paused</b> <input type="checkbox" class="switch" name="moveWhenPaused"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Bar and trail</legend>
+          <label><b>Style<small>Clean has a small character and smooth bar. Lively is bigger, with each theme's animated trail.</small></b> <select class="field" name="look"><option value="clean">Clean</option><option value="lively">Lively</option></select></label>
+          <label><b>Thickness</b> <span><input type="range" name="thickness" min="3" max="14" step="1"><output></output></span></label>
+          <label><b>Rainbow colors</b> <select class="field" name="palette"><option value="vivid">Vivid</option><option value="candy">Candy</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="neon">Neon</option><option value="original">Original</option></select></label>
+          <label><b>Show trail</b> <input type="checkbox" class="switch" name="trail"></label>
+          <label><b>Trail length<small>How much of the watched part it covers</small></b> <span><input type="range" name="trailLength" min="10" max="100" step="5"><output></output></span></label>
+          <label><b>Trail style</b> <select class="field" name="trailStyle"><option value="theme">Automatic</option><option value="stepped">Stepped rainbow</option><option value="rainbow">Rainbow</option><option value="solid">Solid</option><option value="stripes">Candy stripes</option><option value="sparkle">Sparkles</option><option value="dashes">Dashes</option></select></label>
+          <label><b>Unplayed part</b> <select class="field" name="background"><option value="youtube">Automatic</option><option value="space">Starry space</option><option value="dark">Dark</option><option value="night">Night sky</option><option value="light">Light</option></select></label>
+          <label><b>Particle effects<small>Lively style only</small></b> <input type="checkbox" class="switch" name="effects"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Behavior</legend>
+          <label><b>Keep the bar visible<small>Even when the player controls hide</small></b> <input type="checkbox" class="switch" name="keepVisible"></label>
+          <label><b>Reduce motion</b> <select class="field" name="reducedMotion"><option value="system">Follow my system</option><option value="on">On</option><option value="off">Off</option></select></label>
+          <label><b>Scootbar colors<small>For this page and the popup</small></b> <select class="field" name="appearance"><option value="system">Follow my system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        </fieldset>
+      </form>
+      <div class="row">
+        <button class="button" id="reset">Reset to defaults</button>
+        <p>Alt+Shift+P turns the bar on or off. Reset keeps your favorites and your own themes.</p>
+      </div>
+    </section>
+
+    <section id="import">
+      <h2>Import your own character</h2>
+      <p>Pick an animated GIF, APNG or WebP, or a PNG sprite sheet. A transparent background looks best. It gets a rainbow trail and stays on this computer.</p>
+      <form id="importForm">
+        <label>Picture <input type="file" name="file" accept="image/gif,image/png,image/webp,image/apng" required></label>
+        <label>Name <input class="field" name="name" maxlength="30" placeholder="Uses the file name"></label>
+        <label>Frames, if it is a sprite sheet laid out left to right <input class="field" type="number" name="sheetFrames" min="1" max="60" value="1"></label>
+        <div class="row"><button class="button primary" type="submit">Import and use</button><p id="importNote" role="status"></p></div>
+      </form>
+      <ul id="importList"></ul>
+    </section>
+
+    <section id="studio">
+      <h2>Theme studio</h2>
+      <p>Pair any character with any trail and your own colors.</p>
+      <form id="studioForm">
+        <label>Name <input class="field" name="name" maxlength="30" required placeholder="Sunset Express"></label>
+        <label>Character <select class="field" name="base"></select></label>
+        <label>Trail <select class="field" name="trailType"></select></label>
+        <label>Colors <span><input type="color" name="c1" value="#ff4f8b" aria-label="Color 1"><input type="color" name="c2" value="#ffd23f" aria-label="Color 2"><input type="color" name="c3" value="#2ba8ff" aria-label="Color 3"></span></label>
+        <section class="stage"><canvas id="studioPreview" aria-label="Preview of your new theme"></canvas></section>
+        <div class="row"><button class="button primary" type="submit">Save and use</button><p id="studioNote" role="status"></p></div>
+      </form>
+      <ul id="customList"></ul>
+    </section>
+
+    <section id="themes">
+      <h2>Show or hide themes</h2>
+      <p>Untick a theme to leave it out of the popup. Changes save by themselves.</p>
+      <div id="visibility"></div>
+    </section>
+  </main>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../themes/pixel.js"></script>
+  <script src="../themes/registry.js"></script>
+  <script src="../themes/flagship.js"></script>
+  <script src="../themes/meme.js"></script>
+  <script src="../themes/animals.js"></script>
+  <script src="../themes/pixel-art.js"></script>
+  <script src="../themes/gaming.js"></script>
+  <script src="../themes/creative.js"></script>
+  <script src="../themes/heroes.js"></script>
+  <script src="../themes/crew.js"></script>
+  <script src="../shared/renderer.js"></script>
+  <script src="../shared/importer.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Sprite sheet: every theme, every frame</title>
+<body style="margin:0;background:#3a355c;color:#fff;font:11px system-ui;display:flex;flex-wrap:wrap;gap:6px;padding:6px">
+<script src="../extension/shared/constants.js"></script>
+<script src="../extension/themes/pixel.js"></script>
+<script src="../extension/themes/registry.js"></script>
+<script src="../extension/themes/flagship.js"></script>
+<script src="../extension/themes/meme.js"></script>
+<script src="../extension/themes/animals.js"></script>
+<script src="../extension/themes/pixel-art.js"></script>
+<script src="../extension/themes/gaming.js"></script>
+<script src="../extension/themes/creative.js"></script>
+<script src="../extension/themes/heroes.js"></script>
+<script src="../extension/themes/crew.js"></script>
+<script>
+for (const theme of CPB.themes.all()) {
+  const box = document.body.appendChild(document.createElement('figure'));
+  box.style.margin = 0;
+  for (const i of [0, 2]) {
+    const c = box.appendChild(CPB.themes.frames(theme)[i % theme.frames]);
+    c.style.cssText = `width:${theme.w * 3}px;height:${theme.h * 3}px;image-rendering:pixelated;vertical-align:bottom`;
+  }
+  box.append(Object.assign(document.createElement('figcaption'), { textContent: theme.name }));
+}
+</script>

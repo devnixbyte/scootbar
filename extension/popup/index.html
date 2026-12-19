@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scootbar</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../assets/icons/icon-96.png" width="32" height="32" alt="">
+    <h1>Scootbar</h1>
+    <label class="power"><span id="powerLabel">On</span><input type="checkbox" class="switch" id="enabled" aria-label="Themed progress bar"></label>
+    <button class="button" id="settingsButton">Settings</button>
+  </header>
+
+  <section class="stage" aria-label="Preview">
+    <canvas id="stage"></canvas>
+    <input type="range" id="scrub" min="0" max="1000" aria-label="Scrub the preview timeline">
+    <div class="caption">
+      <h2 id="stageName"></h2>
+      <span id="stageNote"></span>
+      <button class="star" id="stageStar" aria-label="Favorite"></button>
+    </div>
+  </section>
+
+  <main id="scroller">
+    <div class="notice" id="access" hidden>
+      <p>Zen hasn't allowed this add-on on YouTube yet.</p>
+      <button class="button primary" id="allow">Allow on YouTube</button>
+    </div>
+
+    <div class="option">
+      <span>Size</span>
+      <div class="segmented" id="sizes" role="group" aria-label="Character size">
+        <button data-size="0.7">Small</button>
+        <button data-size="1">Medium</button>
+        <button data-size="1.5">Large</button>
+      </div>
+    </div>
+    <div class="option" id="paletteRow">
+      <span>Colors</span>
+      <div class="palettes" id="palettes" role="group" aria-label="Rainbow colors"></div>
+    </div>
+
+    <div class="finder">
+      <input class="field" type="search" id="search" placeholder="Search, like frog or rocket" aria-label="Search themes">
+      <div class="filters">
+        <div class="segmented" id="views" role="group" aria-label="Show">
+          <button data-view="all">All</button>
+          <button data-view="favorites">Favorites</button>
+          <button data-view="recent">Recent</button>
+        </div>
+        <select class="field" id="category" aria-label="Category"></select>
+      </div>
+    </div>
+    <div class="listhead">
+      <p id="count" role="status"></p>
+      <label>Sort
+        <select class="field" id="sort">
+          <option value="curated">Recommended</option>
+          <option value="name">Name</option>
+          <option value="new">Newest</option>
+          <option value="used">Most used</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <span id="status"></span>
+    <button id="studio">Make your own</button>
+  </footer>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/messaging.js"></script>
+  <script src="../themes/pixel.js"></script>
+  <script src="../themes/registry.js"></script>
+  <script src="../themes/flagship.js"></script>
+  <script src="../themes/meme.js"></script>
+  <script src="../themes/animals.js"></script>
+  <script src="../themes/pixel-art.js"></script>
+  <script src="../themes/gaming.js"></script>
+  <script src="../themes/creative.js"></script>
+  <script src="../themes/heroes.js"></script>
+  <script src="../themes/crew.js"></script>
+  <script src="../shared/renderer.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

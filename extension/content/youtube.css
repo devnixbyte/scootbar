@@ -1,0 +1,18 @@
+/* Only presentation changes. Everything interactive stays YouTube's own. */
+.cpb-canvas {
+  position: absolute;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: 44;
+  max-width: none;
+}
+.cpb-canvas.cpb-mini { z-index: 30; }
+.cpb-host { overflow: visible !important; }
+
+/* Hide the parts the theme redraws. opacity keeps them hit-testable. */
+.cpb-on .ytp-progress-bar.cpb-host .ytp-progress-list,
+.cpb-on .ytp-progress-bar.cpb-host .ytp-scrubber-button,
+.cpb-on yt-progress-bar.cpb-host .ytProgressBarLineProgressBarLine,
+.cpb-on yt-progress-bar.cpb-host yt-progress-bar-playhead {
+  opacity: 0 !important;
+}

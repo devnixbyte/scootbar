@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Scootbar: cute progress bars for YouTube",
+  "short_name": "Scootbar",
+  "version": "1.0.0",
+  "description": "Turn the YouTube timeline into a ride: 69 original animated pixel characters and trails that follow your video.",
+  "icons": { "48": "assets/icons/icon-48.png", "96": "assets/icons/icon-96.png", "128": "assets/icons/icon-128.png" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "custom-progress-bar@pixelpals.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "background": { "scripts": ["shared/constants.js", "shared/storage.js", "background/background.js"] },
+  "action": {
+    "default_title": "Scootbar",
+    "default_popup": "popup/index.html",
+    "default_icon": { "16": "assets/icons/icon-16.png", "32": "assets/icons/icon-32.png" }
+  },
+  "options_ui": { "page": "options/index.html", "open_in_tab": true },
+  "commands": {
+    "toggle-bar": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Turn the themed progress bar on or off" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "run_at": "document_idle",
+      "css": ["content/youtube.css"],
+      "js": [
+        "shared/constants.js", "shared/storage.js", "shared/messaging.js",
+        "themes/pixel.js", "themes/registry.js", "themes/flagship.js", "themes/meme.js", "themes/animals.js",
+        "themes/pixel-art.js", "themes/gaming.js", "themes/creative.js", "themes/heroes.js", "themes/crew.js",
+        "shared/renderer.js", "content/progress-bar.js", "content/player-observer.js", "content/youtube.js"
+      ]
+    }
+  ]
+}
