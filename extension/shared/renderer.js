@@ -71,6 +71,69 @@ CPB.renderer = (() => {
     });
   }
 
+  /*
+   * Comet Cat's stretch ahead of the character. What has loaded glows blue with
+   * light running through it and ends in a bright marker; the rest is dark space with drifting stars.
+   */
+  function ahead(ctx, { head, end, loaded, y, h, dpr, t }) {
+    if (end <= head) return;
+    const top = y - h / 2;
+    const edge = Math.max(1, Math.round(dpr));
+    const full = Math.min(end, Math.max(head, loaded));
+
+    rect(ctx, head, top, end - head, h, '#141c38');
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(head, top, end - head, h);
+    ctx.clip();
+
+    // stars stream towards the character, each twinkling on its own beat
+    const gap = 26 * dpr;
+    const drift = (t * 22 * dpr) % gap;
+    for (let i = Math.floor((head + drift) / gap); i * gap - drift < end; i++) {
+      const x = Math.round(i * gap - drift + hash(i) * gap * 0.6);
+      if (x < full) continue;
+      const mid = Math.round(top + edge * 2 + hash(i + 7) * Math.max(0, h - edge * 4));
+      const beat = (Math.floor(t * 4 + hash(i + 3) * 8) % 4 + 4) % 4;
+      rect(ctx, x, mid, edge, edge, beat ? '#aebcff' : '#ffffff');
+      if (beat === 2) {
+        rect(ctx, x - edge, mid, edge * 3, edge, '#aebcff');
+        rect(ctx, x, mid - edge, edge, edge * 3, '#aebcff');
+        rect(ctx, x, mid, edge, edge, '#ffffff');
+      }
+    }
+
+    if (full > head) {
+      rect(ctx, head, top, full - head, h, '#2b4f9e');
+      rect(ctx, head, top, full - head, Math.max(edge, h * 0.3), '#3f6cc4');
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(head, top, full - head, h);
+      ctx.clip();
+      // slanted bands of light moving towards the loaded end
+      const span = 22 * dpr;
+      for (let x = head - span + ((t * 30 * dpr) % span); x < full + h; x += span) {
+        ctx.fillStyle = 'rgba(160,215,255,.28)';
+        ctx.beginPath();
+        ctx.moveTo(x, top + h);
+        ctx.lineTo(x + h * 0.7, top);
+        ctx.lineTo(x + h * 0.7 + 6 * dpr, top);
+        ctx.lineTo(x + 6 * dpr, top + h);
+        ctx.fill();
+      }
+      ctx.restore();
+      // where loading has got to
+      if (full < end) {
+        const glow = 0.35 + 0.25 * Math.sin(t * 4);
+        rect(ctx, full - edge * 5, top, edge * 5, h, `rgba(150,225,255,${glow.toFixed(2)})`);
+        rect(ctx, full - edge * 2, top, edge * 2, h, '#d9f4ff');
+      }
+    }
+    ctx.restore();
+    rect(ctx, head, top, end - head, edge, 'rgba(170,200,255,.35)');
+    rect(ctx, head, top + h - edge, end - head, edge, 'rgba(10,14,30,.55)');
+  }
+
   /* ---------- trails: each fills x0..x1, vertically centred on y, about h tall ---------- */
 
   /* Calls fn(x, width, index) for consecutive cells of the trail. */
@@ -395,8 +458,13 @@ CPB.renderer = (() => {
     const clean = settings.look === 'clean';
     const end = x0 + width;
     const head = x0 + width * Math.min(1, Math.max(0, scene.played || 0));
+    // Comet Cat has its own animated track ahead of it, unless another background was chosen.
+    const animated = settings.background === 'youtube' && theme.id === 'comet-cat';
     const backdrop = settings.background === 'youtube' && theme.background ? theme.background : settings.background;
-    const track = TRACKS[backdrop] || TRACKS.youtube;
+    const track = (!animated && TRACKS[backdrop]) || TRACKS.youtube;
+    const hover = () => {
+      if (scene.hover != null) rect(ctx, head, y - h / 2, x0 + width * scene.hover - head, h, 'rgba(255,255,255,.4)');
+    };
     ctx.imageSmoothingEnabled = false;
 
     rect(ctx, x0, y - h / 2, width, h, track.rest);
@@ -407,7 +475,8 @@ CPB.renderer = (() => {
         rect(ctx, x0 + hash(i) * width, y - h / 2 + hash(i + 9) * (h - dpr), dpr, dpr, '#ffffff');
       }
     }
-    if (scene.hover != null) rect(ctx, head, y - h / 2, x0 + width * scene.hover - head, h, 'rgba(255,255,255,.4)');
+
+    if (!animated) hover();
 
     let tall = false; // the stepped rainbow stands taller than the bar, so nothing is drawn across it
     if (settings.trail && head > x0) {
@@ -436,6 +505,11 @@ CPB.renderer = (() => {
       rect(ctx, left, y + h / 2 - edge, end - left, edge, track.rim);
     }
     if (typeof track.stars === 'function') track.stars(ctx, { x0: tall ? head : x0, width: tall ? end - head : width, y, h, dpr, t, head, inner: Math.max(2, h - 4 * dpr) });
+
+    if (animated) {
+      ahead(ctx, { head, end, loaded: x0 + width * Math.min(1, scene.buffered || 0), y, h, dpr, t });
+      hover();
+    }
 
     const frames = CPB.themes.frames(theme);
     const beat = t * theme.fps;
